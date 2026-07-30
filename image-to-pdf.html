@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Image to PDF | ToolNextAI</title>
+
+<link rel="stylesheet" href="pdf-style.css">
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>📄 Image to PDF</h1>
+
+<p class="subtitle">
+Convert one or multiple images into a PDF.
+</p>
+
+<input
+type="file"
+id="imageInput"
+accept="image/*"
+multiple>
+
+<div id="previewContainer"></div>
+
+<button id="convertBtn">
+Create PDF
+</button>
+
+<a id="downloadBtn" style="display:none;">
+Download PDF
+</a>
+
+<div class="infoBox">
+
+<h2>Details</h2>
+
+<p>Total Images:
+<span id="imageCount">0</span></p>
+
+<p>Status:
+<span id="status">Waiting...</span></p>
+
+</div>
+
+<button id="resetBtn">
+Reset
+</button>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script src="pdf-script.js"></script>
+
+</body>
+</html>

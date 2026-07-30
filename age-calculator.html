@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Age Calculator - ToolNextAI</title>
+<style>
+body{
+font-family:Arial,sans-serif;
+background:#f4f7fb;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+margin:0;
+}
+.box{
+background:#fff;
+padding:25px;
+border-radius:12px;
+box-shadow:0 5px 15px rgba(0,0,0,.15);
+width:90%;
+max-width:400px;
+text-align:center;
+}
+h2{color:#2563eb;}
+input,button{
+width:100%;
+padding:12px;
+margin:10px 0;
+font-size:16px;
+border-radius:8px;
+}
+input{
+border:1px solid #ccc;
+}
+button{
+background:#2563eb;
+color:#fff;
+border:none;
+cursor:pointer;
+}
+button:hover{
+background:#1d4ed8;
+}
+#result{
+margin-top:20px;
+font-size:18px;
+font-weight:bold;
+}
+</style>
+</head>
+<body>
+
+<div class="box">
+<h2>🎂 Age Calculator</h2>
+
+<input type="date" id="dob">
+
+<button onclick="calculateAge()">Calculate Age</button>
+
+<div id="result"></div>
+</div>
+
+<script>
+function calculateAge(){
+const dob=document.getElementById("dob").value;
+if(!dob){
+document.getElementById("result").innerHTML="Please select your date of birth.";
+return;
+}
+
+const birth=new Date(dob);
+const today=new Date();
+
+let years=today.getFullYear()-birth.getFullYear();
+let months=today.getMonth()-birth.getMonth();
+let days=today.getDate()-birth.getDate();
+
+if(days<0){
+months--;
+const lastMonth=new Date(today.getFullYear(),today.getMonth(),0).getDate();
+days+=lastMonth;
+}
+
+if(months<0){
+years--;
+months+=12;
+}
+
+document.getElementById("result").innerHTML=
+`Your Age is <br><br><b>${years}</b> Years <b>${months}</b> Months <b>${days}</b> Days`;
+}
+</script>
+
+</body>
+</html>

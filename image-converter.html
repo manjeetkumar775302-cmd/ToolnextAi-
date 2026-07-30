@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+
+<title>Image Converter | ToolNextAI</title>
+
+<link rel="stylesheet" href="converter-style.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+
+<h1>🖼 Image Converter</h1>
+
+<p>
+Convert JPG, PNG and WEBP images instantly.
+</p>
+
+<button id="themeBtn">
+🌙 Dark Mode
+</button>
+
+</header>
+
+<!-- Drag Area -->
+
+<div id="dropArea">
+
+<p>📂 Drag & Drop Image Here</p>
+
+<p>or</p>
+
+<input
+type="file"
+id="imageInput"
+accept="image/*">
+
+</div>
+
+<!-- Compare -->
+
+<div class="compareBox">
+
+<div class="imageCard">
+
+<h2>Original Image</h2>
+
+<img
+id="originalPreview"
+alt="Original Preview">
+
+</div>
+
+<div class="imageCard">
+
+<h2>Converted Image</h2>
+
+<img
+id="convertedPreview"
+alt="Converted Preview">
+
+</div>
+
+</div>
+
+<!-- Settings -->
+
+<div class="settings">
+
+<label>
+
+Output Format
+
+</label>
+
+<select id="format">
+
+<option value="image/jpeg">
+JPG
+</option>
+
+<option value="image/png">
+PNG
+</option>
+
+<option value="image/webp">
+WEBP
+</option>
+
+</select>
+
+<label>
+
+Quality
+
+<span id="qualityValue">
+
+90
+
+</span>%
+
+</label>
+
+<input
+
+type="range"
+
+id="quality"
+
+min="10"
+
+max="100"
+
+value="90">
+
+<label>
+
+Resize Width
+
+</label>
+
+<input
+
+type="number"
+
+id="width"
+
+placeholder="Auto">
+
+<label>
+
+Resize Height
+
+</label>
+
+<input
+
+type="number"
+
+id="height"
+
+placeholder="Auto">
+
+</div>
+
+<!-- Convert -->
+
+<button id="convertBtn">
+
+Convert Image
+
+</button>
+
+<!-- Progress -->
+
+<div
+id="progressBox">
+
+<progress
+
+id="progressBar"
+
+value="0"
+
+max="100">
+
+</progress>
+
+<p id="progressText">
+
+0%
+
+</p>
+
+</div>
+
+<!-- Image Details -->
+
+<div class="details">
+
+<h2>
+
+Image Information
+
+</h2>
+
+<p>
+
+Original Format :
+
+<span id="originalFormat">
+
+-
+
+</span>
+
+</p>
+
+<p>
+
+Output Format :
+
+<span id="outputFormat">
+
+-
+
+</span>
+
+</p>
+
+<p>
+
+Original Size :
+
+<span id="originalSize">
+
+0 KB
+
+</span>
+
+</p>
+
+<p>
+
+Converted Size :
+
+<span id="convertedSize">
+
+0 KB
+
+</span>
+
+</p>
+
+<p>
+
+Width :
+
+<span id="imageWidth">
+
+0
+
+</span>
+
+px
+
+</p>
+
+<p>
+
+Height :
+
+<span id="imageHeight">
+
+0
+
+</span>
+
+px
+
+</p>
+
+<p>
+
+Time :
+
+<span id="convertTime">
+
+0 ms
+
+</span>
+
+</p>
+
+</div>
+
+<!-- Buttons -->
+
+<div class="buttonGroup">
+
+<a
+
+id="downloadLink"
+
+download>
+
+⬇ Download
+
+</a>
+
+<button id="copyBtn">
+
+📋 Copy
+
+</button>
+
+<button id="shareBtn">
+
+📤 Share
+
+</button>
+
+<button id="resetBtn">
+
+🔄 Reset
+
+</button>
+
+</div>
+
+<footer>
+
+Made with ❤️ by ToolNextAI
+
+</footer>
+
+</div>
+
+<script src="converter-script.js"></script>
+
+</body>
+
+</html>

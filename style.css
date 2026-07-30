@@ -1,0 +1,232 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f4f7fb;
+    color:#222;
+    transition:.3s;
+}
+
+body.dark{
+    background:#121212;
+    color:#fff;
+}
+
+.container{
+    width:95%;
+    max-width:900px;
+    margin:20px auto;
+    background:#fff;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 8px 25px rgba(0,0,0,.15);
+}
+
+body.dark .container{
+    background:#1f1f1f;
+}
+
+h1{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+h2{
+    margin:20px 0 10px;
+}
+
+#themeBtn{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    background:#2563eb;
+    color:#fff;
+    cursor:pointer;
+    font-size:16px;
+}
+
+#themeBtn:hover{
+    background:#1d4ed8;
+}
+
+#dropArea{
+    margin-top:20px;
+    border:3px dashed #3b82f6;
+    border-radius:15px;
+    padding:30px;
+    text-align:center;
+    transition:.3s;
+}
+
+#dropArea.dragover{
+    background:#dbeafe;
+    transform:scale(1.02);
+}
+
+body.dark #dropArea.dragover{
+    background:#1e3a8a;
+}
+
+input[type=file]{
+    margin-top:15px;
+}
+
+.compareBox{
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+    justify-content:center;
+    margin-top:20px;
+}
+
+.imageCard{
+    flex:1;
+    min-width:250px;
+    text-align:center;
+}
+
+.imageCard img{
+    width:100%;
+    max-width:350px;
+    border-radius:12px;
+    border:2px solid #ddd;
+    margin-top:10px;
+}
+
+/* Inputs */
+
+input[type=number],
+select{
+    width:100%;
+    padding:12px;
+    margin-top:8px;
+    margin-bottom:15px;
+    border:1px solid #ccc;
+    border-radius:10px;
+    font-size:16px;
+}
+
+input[type=range]{
+    width:100%;
+    margin:10px 0;
+}
+
+/* Buttons */
+
+button,
+#downloadLink{
+    display:block;
+    width:100%;
+    padding:14px;
+    margin-top:12px;
+    border:none;
+    border-radius:10px;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    text-align:center;
+    text-decoration:none;
+    transition:.3s;
+}
+
+#compressBtn{
+    background:#2563eb;
+    color:#fff;
+}
+
+#compressBtn:hover{
+    background:#1d4ed8;
+}
+
+#downloadLink{
+    background:#16a34a;
+    color:#fff;
+}
+
+#downloadLink:hover{
+    background:#15803d;
+}
+
+#copyBtn{
+    background:#f59e0b;
+    color:#fff;
+}
+
+#shareBtn{
+    background:#8b5cf6;
+    color:#fff;
+}
+
+#resetBtn{
+    background:#ef4444;
+    color:#fff;
+}
+
+/* Progress */
+
+#progressBox{
+    margin-top:20px;
+}
+
+#progressBar{
+    width:100%;
+    height:18px;
+}
+
+#progressText{
+    text-align:center;
+    margin-top:8px;
+    font-weight:bold;
+}
+
+/* Image Info */
+
+.infoBox{
+    margin-top:25px;
+    padding:15px;
+    border-radius:10px;
+    background:#f8fafc;
+    border:1px solid #ddd;
+}
+
+body.dark .infoBox{
+    background:#2a2a2a;
+    border-color:#444;
+}
+
+.infoBox p{
+    margin:8px 0;
+}
+
+/* Footer */
+
+footer{
+    margin-top:30px;
+    text-align:center;
+    color:#666;
+    font-size:14px;
+}
+
+body.dark footer{
+    color:#aaa;
+}
+
+/* Mobile */
+
+@media(max-width:600px){
+
+.container{
+    width:98%;
+    padding:15px;
+}
+
+.imageCard{
+    min-width:100%;
+}
+
+}

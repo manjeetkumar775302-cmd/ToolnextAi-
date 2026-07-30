@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QR Code Generator - ToolNextAI</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<style>
+body{
+font-family:Arial,sans-serif;
+background:#f4f7fb;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+margin:0;
+}
+.box{
+background:#fff;
+padding:25px;
+border-radius:12px;
+box-shadow:0 5px 15px rgba(0,0,0,.15);
+width:90%;
+max-width:400px;
+text-align:center;
+}
+input{
+width:100%;
+padding:12px;
+margin:10px 0;
+font-size:16px;
+border:1px solid #ccc;
+border-radius:8px;
+box-sizing:border-box;
+}
+button{
+width:100%;
+padding:12px;
+background:#2563eb;
+color:#fff;
+border:none;
+border-radius:8px;
+font-size:16px;
+cursor:pointer;
+}
+#qrcode{
+margin-top:20px;
+display:flex;
+justify-content:center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+<h2>📱 QR Code Generator</h2>
+
+<input type="text" id="text" placeholder="Enter text or URL">
+
+<button onclick="generateQR()">Generate QR Code</button>
+
+<button id="downloadBtn" onclick="downloadQR()" style="display:none;">
+Download QR Code
+</button>"
+
+<div id="qrcode"></div>
+
+</div>
+
+<script>
+function generateQR(){
+
+let qr=document.getElementById("qrcode");
+qr.innerHTML="";
+
+let text=document.getElementById("text").value.trim();
+
+if(text===""){
+alert("Please enter text or URL");
+return;
+}
+
+new QRCode(qr,{
+text:text,
+width:200,
+height:200
+});
+
+document.getElementById("downloadBtn").style.display="block";
+
+}
+
+function downloadQR(){
+
+const img=document.querySelector("#qrcode img");
+const canvas=document.querySelector("#qrcode canvas");
+
+let url="";
+
+if(img){
+url=img.src;
+}
+else if(canvas){
+url=canvas.toDataURL("image/png");
+}
+else{
+alert("Please generate QR Code first.");
+return;
+}
+
+const a=document.createElement("a");
+a.href=url;
+a.download="ToolNextAI-QRCode.png";
+document.body.appendChild(a);
+a.click();
+document.body.removeChild(a);
+
+}
+
+</script>
+
+</body>
+</html>
